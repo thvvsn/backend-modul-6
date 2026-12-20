@@ -49,5 +49,7 @@ class DatabaseSeeder extends Seeder
                 $item
             );
         }
+
+        $this->call(CreatorSeeder::class);
     }
 }

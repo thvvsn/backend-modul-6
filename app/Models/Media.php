@@ -12,6 +12,7 @@ class Media extends Model
         'type',
         'genre',
         'duration_minutes',
+        'thumbnail_path',
     ];
 
     protected $casts = [

@@ -15,6 +15,7 @@ class StoreMediaRequest extends FormRequest
     public function rules(): array
     {
         $isPatch = $this->isMethod('PATCH');
+        $isUpdate = $isPatch || $this->isMethod('PUT');
         $presence = $isPatch ? 'sometimes' : 'required';
 
         return [
@@ -22,13 +23,14 @@ class StoreMediaRequest extends FormRequest
                 $presence,
                 'string',
                 'max:255',
-                $isPatch
+                $isUpdate
                     ? Rule::unique('media', 'title')->ignore($this->route('media'))
                     : 'unique:media,title',
             ],
             'type' => [$presence, 'string', 'max:50'],
             'genre' => [$presence, 'string', 'max:100'],
             'duration_minutes' => ['nullable', 'integer', 'min:1'],
+            'thumbnail' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 
@@ -47,6 +49,9 @@ class StoreMediaRequest extends FormRequest
             'genre.max' => 'Genre media maksimal 100 karakter.',
             'duration_minutes.integer' => 'Durasi harus berupa angka bulat.',
             'duration_minutes.min' => 'Durasi minimal 1 menit.',
+            'thumbnail.image' => 'File thumbnail harus berupa gambar.',
+            'thumbnail.mimes' => 'Format thumbnail harus jpg, jpeg, png, atau webp.',
+            'thumbnail.max' => 'Ukuran thumbnail maksimal 2MB.',
         ];
     }
 }

@@ -1,59 +1,87 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# FlipPlay — Platform Katalog Media & Creator Studio
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+FlipPlay adalah aplikasi web katalog media digital yang memisahkan arsitektur backend REST API dan frontend client-side. Pengguna umum dapat menjelajahi katalog media, melakukan pencarian, membuat akun, dan mengelola daftar koleksi pribadi, sedangkan pengguna dengan role `creator` memiliki akses ke **Creator Studio** untuk mengelola data media lengkap dengan unggahan gambar thumbnail.
 
-## About Laravel
+## Teknologi yang Digunakan
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Backend**: Laravel 12 (PHP 8.2+)
+- **Database**: MySQL (`flipplay_api`)
+- **Autentikasi**: JSON Web Token / JWT (`php-open-source-saver/jwt-auth`)
+- **Frontend**: HTML5, CSS3, dan Vanilla JavaScript (Fetch API, LocalStorage, IntersectionObserver)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Panduan Instalasi & Menjalankan Proyek
 
-## Learning Laravel
+### 1. Menjalankan Backend (`demo modul 4`)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Pastikan PHP 8.2+, Composer, dan MySQL sudah berjalan di perangkat Anda, lalu buat database kosong bernama `flipplay_api`.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+cd "demo modul 4"
 
-## Laravel Sponsors
+# Install dependensi PHP
+composer install
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+# Salin file konfigurasi lingkungan (lewati jika .env sudah tersedia)
+cp .env.example .env
 
-### Premium Partners
+# Generate application key dan JWT secret
+php artisan key:generate
+php artisan jwt:secret
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+# Jalankan migrasi dan seeder (akun demo & katalog media awal)
+php artisan migrate --seed
 
-## Contributing
+# Buat symlink public storage agar thumbnail_url dapat diakses browser
+php artisan storage:link
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# Bersihkan cache konfigurasi
+php artisan config:clear
 
-## Code of Conduct
+# Jalankan server backend pada http://127.0.0.1:8000
+php artisan serve
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Backend API akan aktif di `http://127.0.0.1:8000/api`.
 
-## Security Vulnerabilities
+### 2. Menjalankan Frontend (`frontend-flipplay`)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+1. Buka folder `frontend-flipplay` di Visual Studio Code.
+2. Pastikan konfigurasi `API_BASE_URL` di `js/config.js` mengarah ke `http://127.0.0.1:8000/api`.
+3. Jalankan `index.html` menggunakan ekstensi **Live Server** (klik kanan `index.html` -> **Open with Live Server**).
+4. Akses aplikasi melalui browser pada `http://127.0.0.1:5500` atau `http://localhost:5500`.
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Akun Demo (Seeder)
+
+Akun berikut otomatis dibuat melalui `DatabaseSeeder` dan `CreatorSeeder`:
+
+| Nama | Email | Password | Role | Akses Utama |
+| :--- | :--- | :--- | :--- | :--- |
+| Althof | `althof@flipplay.test` | `password123` | `user` | Katalog media publik & manajemen koleksi pribadi |
+| Creator FlipPlay | `creator@flipplay.test` | `password123` | `creator` | Katalog media, koleksi pribadi & Creator Studio (CRUD media) |
+
+---
+
+## Dokumentasi Endpoint API
+
+Base URL: `http://127.0.0.1:8000`
+
+| Method | Endpoint | Auth | Role | Deskripsi |
+| :--- | :--- | :--- | :--- | :--- |
+| `POST` | `/api/auth/register` | Tidak | Publik | Mendaftarkan akun pengguna baru (role default `user`). |
+| `POST` | `/api/auth/login` | Tidak | Publik | Autentikasi email & password untuk mendapatkan JWT `access_token` dan data user. |
+| `GET` | `/api/auth/me` | Ya (Bearer JWT) | `user`, `creator` | Mengambil profil pengguna yang sedang login. |
+| `POST` | `/api/auth/logout` | Ya (Bearer JWT) | `user`, `creator` | Mengakhiri sesi dan memasukkan token JWT aktif ke blacklist. |
+| `GET` | `/api/media` | Tidak | Publik | Mengambil daftar katalog media publik dengan pagination (`?page=`) dan pencarian judul (`?search=`). |
+| `GET` | `/api/media/{media}` | Tidak | Publik | Mengambil detail satu media beserta relasi pengguna yang mengoleksinya. |
+| `GET` | `/api/users/{user}/collection` | Ya (Bearer JWT) | `user`, `creator` | Mengambil data pengguna beserta daftar media dalam koleksinya. |
+| `POST` | `/api/users/{user}/collection` | Ya (Bearer JWT) | `user`, `creator` | Menambahkan media ke koleksi pengguna (payload JSON: `media_id`). |
+| `DELETE` | `/api/users/{user}/collection/{media}` | Ya (Bearer JWT) | `user`, `creator` | Menghapus media tertentu dari koleksi pengguna. |
+| `GET` | `/api/creator-studio/media` | Ya (Bearer JWT) | `creator` | Mengambil daftar media untuk halaman Creator Studio (terpaginasi, mendukung `?page=` dan `?search=`). |
+| `POST` | `/api/creator-studio/media` | Ya (Bearer JWT) | `creator` | Menambahkan media baru dengan dukungan `multipart/form-data` untuk upload `thumbnail`. |
+| `GET` | `/api/creator-studio/media/{media}` | Ya (Bearer JWT) | `creator` | Mengambil detail satu media di Creator Studio. |
+| `PUT` / `PATCH` | `/api/creator-studio/media/{media}` | Ya (Bearer JWT) | `creator` | Memperbarui data dan/atau thumbnail media (untuk `FormData`, kirim via `POST` dengan field `_method=PATCH`). |
+| `DELETE` | `/api/creator-studio/media/{media}` | Ya (Bearer JWT) | `creator` | Menghapus media beserta file thumbnail terkait dari storage publik. |

@@ -8,6 +8,7 @@ use App\Models\Media;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\Storage;
 
 class MediaController extends Controller
 {
@@ -24,7 +25,13 @@ class MediaController extends Controller
 
     public function store(StoreMediaRequest $request): JsonResponse
     {
-        $media = Media::create($request->validated());
+        $data = $request->safe()->except(['thumbnail']);
+
+        if ($request->hasFile('thumbnail')) {
+            $data['thumbnail_path'] = $request->file('thumbnail')->store('thumbnails', 'public');
+        }
+
+        $media = Media::create($data);
 
         return (new MediaResource($media))->response()->setStatusCode(201);
     }
@@ -38,13 +45,27 @@ class MediaController extends Controller
 
     public function update(StoreMediaRequest $request, Media $media): MediaResource
     {
-        $media->update($request->validated());
+        $data = $request->safe()->except(['thumbnail']);
+
+        if ($request->hasFile('thumbnail')) {
+            if ($media->thumbnail_path && Storage::disk('public')->exists($media->thumbnail_path)) {
+                Storage::disk('public')->delete($media->thumbnail_path);
+            }
+
+            $data['thumbnail_path'] = $request->file('thumbnail')->store('thumbnails', 'public');
+        }
+
+        $media->update($data);
 
         return new MediaResource($media);
     }
 
     public function destroy(Media $media): JsonResponse
     {
+        if ($media->thumbnail_path && Storage::disk('public')->exists($media->thumbnail_path)) {
+            Storage::disk('public')->delete($media->thumbnail_path);
+        }
+
         $media->delete();
 
         return response()->json([
