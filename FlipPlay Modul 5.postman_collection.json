@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "6d377342-5cc9-4bb4-95b0-8f5494270ec6",
     "name": "FlipPlay Modul 5",
-    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "description": "Koleksi pengujian REST API FlipPlay Backend (Laravel 12 + JWT) mencakup 21 skenario positif dan negatif untuk kelompok endpoint Public, Auth, User Collection, dan Creator Studio.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "58357113",
     "_collection_link": "https://go.postman.co/collection/58357113-6d377342-5cc9-4bb4-95b0-8f5494270ec6?source=collection_link"
@@ -40,7 +40,20 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": ""
+              "raw": "http://127.0.0.1:8000/api/media/1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "media",
+                "1"
+              ]
             }
           },
           "response": []
@@ -611,9 +624,7 @@
                 {
                   "key": "thumbnail",
                   "type": "file",
-                  "src": [
-                    "/Users/achmadalthofavisena/Downloads/prabowo.jpg"
-                  ]
+                  "src": []
                 }
               ]
             },
@@ -677,9 +688,7 @@
                 {
                   "key": "thumbnail",
                   "type": "file",
-                  "src": [
-                    "/Users/achmadalthofavisena/Downloads/TP_FP_KEUANGAN MAHASISWA_22-263,22-270,24-058,24-442.pdf"
-                  ]
+                  "src": []
                 }
               ]
             },
@@ -768,9 +777,7 @@
                 {
                   "key": "thumbnail",
                   "type": "file",
-                  "src": [
-                    "/Users/achmadalthofavisena/Downloads/IMG_4548.PNG"
-                  ]
+                  "src": []
                 }
               ]
             },
